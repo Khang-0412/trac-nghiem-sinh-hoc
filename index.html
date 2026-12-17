@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Sinh 12 - Cuối Học Kì I | THPT Trần Phú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">★</div>
+        <div class="brand-text">
+          <h1>Sinh 12 — Đề Cương Cuối Học Kì I</h1>
+          <p>Trường THPT Trần Phú • Tổ Sinh Học (105 câu Phần I &amp; 23 câu Đúng/Sai)</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="practice">📖 Ôn tập từng câu</button>
+        
+        <button class="nav-tab" data-tab="lookup">🔎 Tra cứu đề cương</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" title="Đổi giao diện Sáng / Tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PRACTICE -->
+    <section id="view-practice" class="view-panel active">
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Đã hoàn thành</div>
+            <div class="stat-value" id="statDone">0 / 106</div>
+          </div>
+          <span>📊</span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Trả lời đúng</div>
+            <div class="stat-value green" id="statCorrect">0</div>
+          </div>
+          <span>✅</span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Cần ôn lại (Sai)</div>
+            <div class="stat-value red" id="statWrong">0</div>
+          </div>
+          <span>❌</span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Đã đánh dấu</div>
+            <div class="stat-value amber" id="statStarred">0</div>
+          </div>
+          <span>⭐</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <select id="partFilter" class="select-input" style="display:none">
+  <option value="all" selected>Tất cả</option>
+</select>
+
+          <button id="shuffleBtn" class="chip-btn" title="Trộn thứ tự câu hỏi">🔀 Trộn câu</button>
+          <button id="autoNextBtn" class="chip-btn" title="Tự động sang câu tiếp theo khi chọn đúng">⚡ Tự chuyển câu</button>
+        </div>
+
+        <div class="filter-group">
+          <button id="resetCurrentBtn" class="chip-btn danger-outline">🔄 Xóa tiến độ</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div id="practiceCardHost"></div>
+
+        <aside class="palette-card">
+          <div class="palette-header">
+            <h3>Danh sách câu hỏi</h3>
+            <span id="paletteCounter" style="font-size:0.8rem;color:var(--text-muted)"></span>
+          </div>
+          <div class="palette-legend">
+            <span><i class="legend-dot" style="background:var(--success)"></i>Đúng</span>
+            <span><i class="legend-dot" style="background:var(--danger)"></i>Sai</span>
+            <span><i class="legend-dot" style="background:var(--accent)"></i>Đánh dấu</span>
+          </div>
+          <div id="practicePalette" class="palette-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXAM -->
+    <section id="view-exam" class="view-panel">
+      <div id="examSetupView">
+        <div class="exam-setup-grid">
+          <div class="exam-preset-card">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:10px">Chuẩn Bộ GD&amp;ĐT 2025</span>
+              <h3>Đề thi thử tiêu chuẩn (45 phút)</h3>
+              <p style="color:var(--text-muted);font-size:0.9rem">Hệ thống bốc ngẫu nhiên từ đề cương THPT Trần Phú theo đúng ma trận đề kiểm tra cuối kì:</p>
+              <ul>
+                <li><strong>Phần I:</strong> 24 câu trắc nghiệm nhiều lựa chọn (6,0 điểm — 0,25đ/câu)</li>
+                <li><strong>Phần II:</strong> 4 câu trắc nghiệm Đúng - Sai (4,0 điểm — tính điểm lũy tiến 0,1 / 0,25 / 0,5 / 1,0đ mỗi câu)</li>
+                <li>Thời gian làm bài: <strong>45 phút</strong></li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" onclick="startExam('standard')" style="justify-content:center">🚀 Bắt đầu đề chuẩn (28 câu)</button>
+          </div>
+
+          <div class="exam-preset-card">
+            <div>
+              <span class="badge badge-topic" style="margin-bottom:10px">Tổng duyệt toàn bộ</span>
+              <h3>Làm trọn bộ đề cương (90 phút)</h3>
+              <p style="color:var(--text-muted);font-size:0.9rem">Kiểm tra toàn diện tất cả câu hỏi có trong đề cương để không bỏ sót bất kỳ câu nào:</p>
+              <ul>
+                <li><strong>Phần I:</strong> Toàn bộ 99 câu trắc nghiệm nhiều lựa chọn</li>
+                <li><strong>Phần II:</strong> Toàn bộ 7 câu trắc nghiệm Đúng - Sai</li>
+                <li>Thời gian làm bài: <strong>90 phút</strong> (có trộn thứ tự câu)</li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary" onclick="startExam('full')" style="justify-content:center">🔥 Làm toàn bộ 106 câu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examActiveView" style="display:none">
+        <div class="exam-topbar">
+          <div>
+            <strong id="examTitleLabel">Đề thi thử Cuối Kì I</strong>
+            <div id="examProgressLabel" style="font-size:0.82rem;color:var(--text-muted)">Đã làm 0 / 28 câu</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="timer-pill" id="examTimer">45:00</div>
+            <button id="submitExamBtn" class="btn btn-primary">📥 Nộp bài</button>
+            <button id="exitExamBtn" class="btn btn-secondary">Thoát</button>
+          </div>
+        </div>
+
+        <div id="examResultBanner" style="display:none"></div>
+
+        <div class="quiz-layout">
+          <div id="examCardHost"></div>
+          <aside class="palette-card">
+            <div class="palette-header">
+              <h3>Phiếu trả lời</h3>
+            </div>
+            <div id="examPalette" class="palette-grid"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LOOKUP -->
+    <section id="view-lookup" class="view-panel">
+      <div class="toolbar">
+        <div class="filter-group" style="flex:1">
+          <input type="text" id="lookupSearch" class="search-input" style="flex:1;min-width:240px" placeholder="Tìm nhanh nội dung câu hỏi, từ khóa (VD: Điện Biên Phủ, Nava, Câu 45)..." />
+          <select id="lookupPartFilter" class="select-input">
+            <option value="all">Tất cả (Phần I + Phần II)</option>
+            <option value="p1">Chỉ Phần I (105 câu)</option>
+            <option value="p2">Chỉ Phần II - Đúng/Sai (23 câu)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <button id="toggleShowAnsBtn" class="chip-btn active">👁️ Hiện đáp án</button>
+        </div>
+      </div>
+
+      <div id="lookupList" class="review-list"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
