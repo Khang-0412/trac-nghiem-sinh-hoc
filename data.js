@@ -78,7 +78,7 @@ const PART1_QUESTIONS = [
       C: "(5).",
       D: "(4)."
     },
-    ans: "C"
+    ans: "D"
   },
   {
     id: "p1_8", num: 8, topic: "Học thuyết di truyền Mendel",
@@ -468,7 +468,7 @@ const PART1_QUESTIONS = [
       C: "Nếu enzyme 1 không thực hiện chức năng, các enzyme còn lại thực hiện chức năng bình thường thì ruồi này có kiểu hình mắt trắng.",
       D: "Nếu gene quy định enzyme 2 bị đột biến, các gene còn lại bình thường thì ruồi có kiểu gene này có kiểu hình mắt đỏ tươi."
     },
-    ans: "B"
+    ans: "D"
   },
   {
     id: "p1_37", num: 37, topic: "Di truyền giới tính và liên kết giới tính",
@@ -732,7 +732,7 @@ const PART1_QUESTIONS = [
       C: "sơ đồ biểu diễn khoảng cách tương đối giữa các gene trên NST.",
       D: "sơ đồ biểu diễn trật tự sắp xếp và khoảng cách tương đối giữa các gene trên một NST."
     },
-    ans: "D"
+    ans: "A"
   },
   {
     id: "p1_61", num: 61, topic: "Liên kết gene và hoán vị gene",
