@@ -765,7 +765,7 @@ const PART1_QUESTIONS = [
       C: "4: 4: 1: 1",
       D: "9: 3: 3: 1"
     },
-    ans: "B"
+    ans: "D"
   },
   {
     id: "p1_64", num: 64, topic: "Liên kết gene và hoán vị gene",
@@ -1018,7 +1018,7 @@ const PART1_QUESTIONS = [
       C: "Đa bội; tự đa bội.",
       D: "Đa bội chẵn; đa bội cùng nguồn."
     },
-    ans: "D"
+    ans: "B"
   },
   {
     id: "p1_87", num: 87, topic: "Đột biến nhiễm sắc thể",
@@ -1095,7 +1095,7 @@ const PART1_QUESTIONS = [
       C: "0%.",
       D: "75%."
     },
-    ans: "A"
+    ans: "D"
   },
   {
     id: "p1_94", num: 94, topic: "Di truyền học người và di truyền y học",
@@ -1195,7 +1195,7 @@ const PART1_QUESTIONS = [
       C: "Gene lặn nằm trên NST thường.",
       D: "Gene trội nằm trên NST thường."
     },
-    ans: "C"
+    ans: "D"
   },
   {
     id: "p1_103", num: 103, topic: "Di truyền học người và di truyền y học",
@@ -1267,7 +1267,7 @@ const PART2_QUESTIONS = [
     id: "p2_4", num: 4, topic: "Học thuyết di truyền Mendel",
     q: "Ở một loài thực vật, giao phấn các cây hoa kép, trắng thuần chủng với các cây hoa đơn, đỏ thu được F1 toàn cây hoa kép, đỏ. Giao phấn F1 với nhau, F2 có tỉ lệ: 1 kép, trắng : 2 kép, đỏ : 1 đơn, đỏ. Cho biết khi xử lí đột biến gene tính trạng hình dạng hoa ở dòng thuần hoa kép, trắng chỉ thu được dạng hoa đơn, đỏ. Biết rằng không có hiện tượng tương tác gene, các allele trội là trội hoàn toàn. Theo lí thuyết, mỗi phát biểu sau đây về phép lai này là Đúng hay Sai?",
     statements: [
-      { key: "a", text: "Hoa kép trội hoàn toàn so với hoa đơn, hoa đỏ trội hoàn toàn so với hoa trắng.", ans: false },
+      { key: "a", text: "Hoa kép trội hoàn toàn so với hoa đơn, hoa đỏ trội hoàn toàn so với hoa trắng.", ans:  true },
       { key: "b", text: "Ở F1 tỉ lệ kiểu gene dị hợp tử là 100%.", ans: true },
       { key: "c", text: "Ở F2, tỉ lệ kiểu gene tương tự tỉ lệ kiểu hình.", ans: true },
       { key: "d", text: "Trong quần thể có 10 kiểu gene quy định các tính trạng này.", ans: false }
@@ -1325,7 +1325,9 @@ const PART2_QUESTIONS = [
       { key: "a", text: "Tính trạng màu hoa tuân theo quy luật tương tác gene.", ans: true },
       { key: "b", text: "Quần thể có tối đa 9 kiểu gene khác nhau quy định tính trạng màu hoa.", ans: true },
       { key: "c", text: "Để đời con thu được 4 loại kiểu hình khác nhau thì kiểu hình của hai cây bố mẹ phải khác nhau.", ans: false },
-      { key: "d", text: "Phép lai giữa hai cây thuần chủng có kiểu hình khác nhau, đời con tạo ra đồng loạt hoa tím thì P có thể có hai phép lai.", ans: true }
+      { key: "d", text: "Phép lai giữa hai cây thuần chủng có kiểu hình khác nhau, đời con tạo ra đồng loạt hoa tím thì P có thể có hai phép lai.", ans: false
+
+       }
     ]
   },
   {
@@ -1335,7 +1337,7 @@ const PART2_QUESTIONS = [
       { key: "a", text: "Ở F2, chỉ có 1 loại kiểu gene quy định chiều cao 150 cm.", ans: true },
       { key: "b", text: "Ở F2, có 7 loại kiểu gene quy định chiều cao 135 cm.", ans: true },
       { key: "c", text: "Ở F2, cây cao 145 cm, trong kiểu gene có 4 allele trội.", ans: false },
-      { key: "d", text: "Ở F2, số kiểu gene quy định chiều cao 130 cm nhiều hơn số kiểu gene quy định chiều cao 140 cm.", ans: false }
+      { key: "d", text: "Ở F2, số kiểu gene quy định chiều cao 130 cm nhiều hơn số kiểu gene quy định chiều cao 140 cm.", ans: true }
     ]
   },
   {
@@ -1392,7 +1394,7 @@ const PART2_QUESTIONS = [
     id: "p2_14", num: 14, topic: "Liên kết gene và hoán vị gene",
     q: "Khi nói về quy luật di truyền hoán vị gene, các nhận định sau đây là đúng hay sai?",
     statements: [
-      { key: "a", text: "Làm xuất hiện các tổ hợp gene mới từ sự đổi chỗ giữa các allele nằm trên các NST khác nhau của cặp tương đồng.", ans: false },
+      { key: "a", text: "Làm xuất hiện các tổ hợp gene mới từ sự đổi chỗ giữa các allele nằm trên các NST khác nhau của cặp tương đồng.", ans: true },
       { key: "b", text: "Trên cùng một NST, các gene nằm càng xa nhau thì tần số hoán vị gene càng bé và ngược lại", ans: false },
       { key: "c", text: "Do xu hướng chủ yếu của các gene là liên kết nên trong giảm phân tần số hoán vị gene không vượt quá 50%.", ans: true },
       { key: "d", text: "Cơ sở tế bào học của quy luật hoán vị gene là hiện tượng trao đổi chéo giữa các chromatid của cặp NST tương đồng xảy ra trong quá trình giảm phân I.", ans: true }
@@ -1446,9 +1448,9 @@ const PART2_QUESTIONS = [
     extraHtml: '<div class="table-wrap"><img src="assets/cau-dungsai-19.png" alt="Hình minh họa câu 19" style="width:100%;height:auto;border-radius:8px"></div>',
     statements: [
       { key: "a", text: "Tất cả 6 thể đột biến trên đều là đột biến đa bội khác nguồn.", ans: false },
-      { key: "b", text: "Các thể đột biến số II, IV và V đều chỉ có khả năng sinh sản vô tính.", ans: true },
-      { key: "c", text: "Chỉ có các thể đột biến số I, III mới có khả năng sinh sản hữu tính.", ans: false },
-      { key: "d", text: "Các thể đột biến số II, III và VI không thể được phát sinh trong quá trình nguyên phân của loài này.", ans: true }
+      { key: "b", text: "Các thể đột biến số II, IV và V đều chỉ có khả năng sinh sản vô tính.", ans: false },
+      { key: "c", text: "Chỉ có các thể đột biến số I, III mới có khả năng sinh sản hữu tính.", ans: true },
+      { key: "d", text: "Các thể đột biến số II, III và VI không thể được phát sinh trong quá trình nguyên phân của loài này.", ans: false }
     ]
   },
   {
