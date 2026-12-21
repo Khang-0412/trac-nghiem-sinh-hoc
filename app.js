@@ -426,7 +426,7 @@ window.startExam = function(mode) {
     const p2All = shuffleArray(PART2_QUESTIONS).map((q) => ({ ...q, part: "p2" }));
     questions = [...p1All, ...p2All];
     durationSec = 90 * 60;
-    title = "Tổng duyệt toàn bộ đề cương (106 câu)";
+    title = "Tổng duyệt toàn bộ đề cương (110 câu)";
   }
 
   examState = {
